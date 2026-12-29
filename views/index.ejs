@@ -3,393 +3,158 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prakriti</title>
-    <link rel="stylesheet" href="prakriti2.css" type="text/css">
+    <meta name="description" content="Prakriti helps farmers pick crops for their state, treat soil problems, recognise plant diseases and keep a farm diary.">
+    <title>Prakriti | Crop and Soil Care</title>
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" 
-    rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" 
-    rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/prakriti2.css">
 </head>
 <body>
     <header class="header">
-        <div class="header-left">
-            <a href="#homee-section">
-                <h2>Prakriti</h2>
-            </a>
-        </div>
-        <div class="header-right">
-            <nav>
-                <ul>
-                    <li><a href="#home-section">Home</a></li>
-                    <li><a href="#about-section">About</a></li>
-                    <li><a href="#main-section">Variations</a></li>
-                    <li><a href="#chatbot-section">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
+        <a class="brand" href="#home-section">Prakriti</a>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="#home-section">Home</a></li>
+                <li><a href="#about-section">About</a></li>
+                <li><a href="#main-section">Diseases</a></li>
+                <li><a href="#advice-section">Advice</a></li>
+                <li><a href="#diary-section">Diary</a></li>
+            </ul>
+        </nav>
     </header>
-    <main id="home-section" class="main-content">
-        <div class="image-contain">
-            <img src="https://plus.unsplash.com/premium_photo-1668624623619-a16f5e15724d?q=80&w=1799&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-            alt="Basic Crop Image" class="main-image">
-            <div class="image-text">
+
+    <main>
+        <section id="home-section" class="hero">
+            <img src="/images/field.jpg" alt="" class="hero-image">
+            <div class="hero-text">
                 <h1>Know Your Crop Better.</h1>
-                <p style="color: black ; font-weight: bold ;">LOVE AND CHERISH YOUR CROPS</p>
+                <p>Love and cherish your crops</p>
+                <a class="btn" href="#advice-section">Get crop advice</a>
             </div>
-        </div>
-    </main>
-    <section id="about-section" class="about-section">
-        <div class="container">
-            <div class="about-content">
-                <div style="color: #453030;" class="about-text">
-                    <h2>Get to Know us</h2>
-                    <div class="about-us-box">
-                        <p>
-                            Hey there! I’m Prakriti, your friendly crop and soil care chatbot. 
-                            <br/>I’m here to help you tackle any soil issues and keep your crops healthy.
-                            <br/>I also provide a space for you to share your daily farming activities,
-                            <br/>  and I’ll create helpful reports based on what you write.
-                            <br/>Let’s work together to make your farm thrive and make those green thumbs greener.
-                        </p>
+        </section>
+
+        <section id="about-section" class="about-section">
+            <div class="container about-content">
+                <div>
+                    <h2>Get to Know Us</h2>
+                    <div class="panel">
+                        <p>Hey there! I’m Prakriti, your friendly crop and soil care companion. I’m here to help you tackle soil issues and keep your crops healthy.</p>
+                        <p>I also give you a space to note your daily farming activities, and I turn those notes into a simple report.</p>
+                        <p>Let’s work together to make your farm thrive and make those green thumbs greener.</p>
                     </div>
                 </div>
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1534940519139-f860fb3c6e38?q=80&w=2067&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                    alt="Crops in a field" />
-                </div>
+                <img src="/images/about.jpg" alt="Tomatoes ripening on the vine" loading="lazy">
             </div>
-        </div>
-    </section>
-    <section id="main-section" class="main-section">
-        <h2 style="font-family: Playfair Display SC, serif;">Variations of Crop Diseases</h2>
-        <div class="gallery">
-            <div class="image-card" onclick="showDescription(0)">
-                <img src="https://www.planetnatural.com/wp-content/uploads/2012/12/downy-mildew-disease.jpg"
-                alt="Downy Mildew" />
-                <div class="image-title">Downy Mildew</div>
+        </section>
+
+        <section id="main-section" class="container section">
+            <h2>Common Crop Diseases and Pests</h2>
+            <p class="section-intro">Select a photo to learn the signs and what to do.</p>
+            <div class="gallery">
+                <% diseases.forEach((disease) => { %>
+                <button type="button" class="image-card" aria-pressed="false" aria-controls="description"
+                    data-name="<%= disease.name %>" data-description="<%= disease.description %>" data-action="<%= disease.action %>">
+                    <img src="/images/<%= disease.image %>" alt="<%= disease.alt %>" loading="lazy">
+                    <span class="image-title"><%= disease.name %></span>
+                </button>
+                <% }) %>
             </div>
-            <div class="image-card" onclick="showDescription(1)">
-                <img src="https://www.planetnatural.com/wp-content/uploads/2012/12/fusarium-wilt-tomato.jpg"
-                alt="Fusarium Wilt" />
-                <div class="image-title">Fusarium Wilt</div>
+            <div id="description" class="description" aria-live="polite" hidden>
+                <h3 id="diseaseName"></h3>
+                <p id="diseaseText"></p>
+                <p><strong>What to do:</strong> <span id="diseaseAction"></span></p>
             </div>
-            <div class="image-card" onclick="showDescription(2)">
-                <img src="https://www.planetnatural.com/wp-content/uploads/2012/12/mosaic-virus-foliage.jpg"
-                alt="Mosaic Virus" />
-                <div class="image-title">Mosaic Virus</div>
+        </section>
+
+        <section id="advice-section" class="container split">
+            <div class="panel">
+                <h2>What we can provide</h2>
+                <p>Choose your state and we will suggest crops that suit your region.</p>
+                <p>Then pick the crop you want to grow and the soil issue you are facing, and we will give you steps to follow.</p>
+                <p class="small">This is general guidance. For a diagnosis or exact doses, use a soil test and ask your local Krishi Vigyan Kendra.</p>
             </div>
-        </div>
-        <div class="gallery">
-            <div class="image-card" onclick="showDescription(3)">
-                <img src="https://www.uaex.uada.edu/farm-ranch/pest-management/plant-disease/images/nematode-photo.jpg"
-                alt="Nematodes" />
-                <div class="image-title">Nematodes</div>
-            </div>
-            <div class="image-card" onclick="showDescription(4)">
-                <img src="https://safergro.com/cdn/shop/articles/Powdery_Mildew_600x600_crop_center.jpg?v=1617213371"
-                alt="Powdery Mildew" />
-                <div class="image-title">Powdery Mildew</div>
-            </div>
-            <div class="image-card" onclick="showDescription(5)">
-                <img src="https://www.planetnatural.com/wp-content/uploads/2012/12/leaf-spot-fungus.jpg"
-                alt="Black Spot" />
-                <div class="image-title">Black Spot</div>
-            </div>
-        </div>
-        <div id="description" class="description"></div>
-    </section>
-    
-    <section id="chatbot-section" class="chatbot-section">
-        <div class="left-box">
-            <h3>What we can provide</h3>
-            <p>
-                Hi! I am Prakriti, ready to guide you on the right crop selection based on your state.
-                <br/> Please enter your state, and we will suggest suitable crops for your region.
-                <br/> Then, select the crop you want to grow and describe any issue you are facing.
-                <br/> We will provide a general solution to help you out.
-            </p>
-        </div>
-        <div class="right-box">
-            <form id="cropForm">
-                <!-- State input -->
+            <form id="cropForm" class="card">
                 <div class="form-group">
-                    <label for="state">Your State</label>
-                    <input type="text" id="state" name="state" placeholder="Enter your state" required />
-                </div>
-                <button type="button" id="submitStateBtn" class="submit-btn">Submit State</button>
-                <button type="button" id="resetStateBtn" class="reset-btn">Reset</button>
-    
-                <!-- Crop Selection -->
-                <div class="form-group" id="cropSelection" style="display: none;">
-                    <label for="crop">Select Crop</label>
-                    <select id="crop" name="crop" required>
-                        <option value="" disabled selected>Select a crop</option>
+                    <label for="state">Your state</label>
+                    <select id="state" name="state" required>
+                        <option value="">Select a state</option>
+                        <% Object.entries(stateCrops).forEach(([state, crops]) => { %>
+                        <option value="<%= state %>" data-crops="<%= crops.join(',') %>"><%= state %></option>
+                        <% }) %>
                     </select>
                 </div>
-    
-                <!-- Issue Section -->
-                <!-- <div class="form-group" id="issueSection" style="display: none;">
-                    <label for="issue">Issue with your Soil (max 200 words)</label>
-                    <textarea id="issue" name="issue" placeholder="Describe the issue" required></textarea>
-                </div> -->
-                <div class="form-group" id="issueSection" style="display : none;">
-                    <label for="crop">Select the issue with crop</label>
-                    <select id="crop" name="crop" required>
-                        <option value="" disabled selected>Select a crop</option>
-                        <option value="volvo">acidic soil</option>
-                        <option value="saab">alkaline soil</option>
-                        <option value="opel">Compacted soil</option>
-                        <option value="audi">Erosion</option>
-                        <option value="audi">Dry soil</option>
-                        <option value="audi">Nutrient soil</option>
-                        <option value="audi">Weed infested soil</option>
-                        <option value="audi">Drought prone soil</option>
-                        <option value="audi">Hardpan soil</option>
-                        <option value="audi">Cracked Surface</option>
-                        
+                <div class="form-group">
+                    <label for="crop">Suggested crop</label>
+                    <select id="crop" name="crop" required disabled>
+                        <option value="">Select a crop</option>
                     </select>
                 </div>
-
-                <!-- Submit and Reset Buttons for the Entire Form -->
-                <button type="submit" class="submit-btn" id="submitFormBtn" style="display: none;">Submit</button>
-                <button type="button" id="resetFormBtn" class="reset-btn" style="display: none;">Reset</button>
+                <div class="form-group">
+                    <label for="issue">Soil issue</label>
+                    <select id="issue" name="issue" required disabled>
+                        <option value="">Select an issue</option>
+                        <% Object.entries(issues).forEach(([id, issue]) => { %>
+                        <option value="<%= id %>"><%= issue.label %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Get advice</button>
+                <button type="reset" class="btn btn-secondary">Reset</button>
+                <p id="formError" class="error" role="alert"></p>
             </form>
-    
-            <!-- Output and Modal for General Solution -->
-            <div id="output" class="output-section" style="display: none; padding-top: 20px;">
-                <h4>Thank You for Your Submission!</h4>
-                <p>Your form has been successfully submitted. We will provide a general solution.</p>
-            </div>
-            <div id="solutionModal" class="modal">
-                <div class="modal-content">
-                    <span id="closeModal" class="close">&times;</span>
-                    <h3>General Solution</h3>
-                    <p>
-                        Proper crop care involves regular monitoring and maintaining optimal soil conditions.
-                        <br>Consider using organic fertilizers and natural pest control methods.
-                    </p>
-                    <button id="closeButton" class="close-btn">Close</button>
+        </section>
+
+        <section id="diary-section" class="container section">
+            <h2>Farm Diary</h2>
+            <p class="section-intro">Entries are saved only in this browser on this device.</p>
+            <div class="diary">
+                <form id="diaryForm" class="card">
+                    <div class="form-group">
+                        <label for="entryDate">Date</label>
+                        <input type="date" id="entryDate" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="entryActivity">Activity</label>
+                        <select id="entryActivity" name="activity" required>
+                            <% ['Sowing', 'Irrigation', 'Fertilising', 'Weeding', 'Pest control', 'Harvesting', 'Other'].forEach((activity) => { %>
+                            <option><%= activity %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="entryNote">Notes</label>
+                        <textarea id="entryNote" name="note" maxlength="500" required placeholder="What did you do today?"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Add entry</button>
+                    <p id="diaryError" class="error" role="alert"></p>
+                </form>
+                <div class="card">
+                    <h3>Your report</h3>
+                    <p id="reportSummary" aria-live="polite"></p>
+                    <ul id="reportCounts" class="report-counts"></ul>
+                    <ul id="entryList" class="entry-list"></ul>
+                    <button type="button" id="downloadReport" class="btn" hidden>Download report</button>
                 </div>
             </div>
-        </div>
-    </section>
-    <!--JavaScript Section-->
-    <script>
-        const textarea = document.getElementById('message');
+        </section>
+    </main>
 
-        textarea.addEventListener('input', function () {
-            const wordLimit = 200;
-            const words = this.value.split(/\s+/).filter(word => word.length > 0);
-            
-            if (words.length > wordLimit) {
-                this.value = words.slice(0, wordLimit).join(' ');
-                alert('Maximum word limit of ${wordLimit} reached');
-            }
-        });
-    </script>
-    <script>
-        document.querySelector('a[href="#about-section"]').addEventListener('click', function(e) {
-            e.preventDefault(); 
-            const target = document.querySelector(this.getAttribute('href')); 
-            const offset = target.getBoundingClientRect().top + window.pageYOffset; 
-            window.scrollTo({
-                top: offset,
-                behavior:"smooth" 
-            });
-        });
-    </script>
-    <script>
-        document.querySelector('a[href="#main-section"]').addEventListener('click', function(e) {
-            e.preventDefault(); 
-            const target = document.querySelector(this.getAttribute('href')); 
-            const offset = target.getBoundingClientRect().top + window.pageYOffset; 
-            window.scrollTo({
-                top: offset,
-                behavior:"smooth" 
-            });
-        });
-    </script>
-    <script>
-        document.querySelector('a[href="#home-section"]').addEventListener('click', function(e) {
-            e.preventDefault(); 
-            const target = document.querySelector(this.getAttribute('href')); 
-            const offset = target.getBoundingClientRect().top + window.pageYOffset; 
-            window.scrollTo({
-                top: offset,
-                behavior:"smooth" 
-            });
-        });
-    </script>
-    <script>
-        document.querySelector('a[href="#home-section"]').addEventListener('click', function(e) {
-            e.preventDefault(); 
-            const target = document.querySelector(this.getAttribute('href')); 
-            const offset = target.getBoundingClientRect().top + window.pageYOffset; 
-            window.scrollTo({
-                top: offset,
-                behavior:"smooth" 
-            });
-        });
-    </script>
-    <script>
-        document.querySelector('a[href="#chatbot-section"]').addEventListener('click', function(e) {
-            e.preventDefault(); 
-            const target = document.querySelector(this.getAttribute('href')); 
-            const offset = target.getBoundingClientRect().top + window.pageYOffset; 
-            window.scrollTo({
-                top: offset,
-                behavior:"smooth" 
-            });
-        });
-    </script>
-<script>
-    const descriptions = [
-        "Downy mildew is a foliage disease triggered by a fungus-like organism known as an Oomycete. It spreads between plants through airborne spores and thrives in conditions with prolonged leaf moisture, typically occurring during wet weather.",
-        "Fusarium wilt is a plant disease caused by the Fusarium fungus, which infects the vascular system of plants. This condition leads to wilting, yellowing, and eventually death of the affected plant. The disease is often spread through contaminated soil or plant material, making it difficult to manage once established.",
-        "Mosaic virus refers to a group of viral infections that cause distinctive mottled patterns on the leaves of infected plants. These viruses disrupt normal growth and development, leading to symptoms such as stunted growth, yellowing, and reduced yield. Transmission typically occurs through insect vectors, such as aphids, or through mechanical means, like handling infected plants.",
-        "Nematodes are microscopic, worm-like organisms that inhabit various environments, including soil and water. Some nematodes are beneficial, helping decompose organic matter and enhancing soil health, while others are parasitic, attacking plant roots and leading to stunted growth, wilting, and reduced crop yields. Effective management is crucial to mitigate the impact of harmful nematodes in agriculture.",
-        "Powdery mildew is a fungal disease characterized by a white, powdery growth on the leaves, stems, and buds of infected plants. It thrives in warm, dry conditions and spreads through airborne spores. Symptoms include yellowing leaves and reduced plant vigor, which can lead to lower yields if not managed effectively. Treatment often involves fungicides and improving air circulation around plants.",
-        "Black spot is a fungal disease that affects a variety of plants, particularly roses and other plants with fleshy leaves. It is characterized by black spots appearing on the leaves, which can lead to yellowing and eventual leaf drop if left untreated. Proper management, including good air circulation and fungicidal treatments, is essential to control the disease."
-    ];
+    <footer class="footer">
+        <p>Prakriti. Photo credits are listed in the project README.</p>
+    </footer>
 
-    function showDescription(index) {
-        const descriptionElement = document.getElementById("description");
-        descriptionElement.textContent = descriptions[index];
-        descriptionElement.style.display = "block";
-    }
-</script>
-<script>
-    // Get the buttons and elements
-const submitStateBtn = document.getElementById('submitStateBtn');
-const resetStateBtn = document.getElementById('resetStateBtn');
-const submitFormBtn = document.getElementById('submitFormBtn');
-const resetFormBtn = document.getElementById('resetFormBtn');
-const stateInput = document.getElementById('state');
-const cropSelection = document.getElementById('cropSelection');
-const cropSelect = document.getElementById('crop');
-const issueSection = document.getElementById('issueSection');
-const issueTextarea = document.getElementById('issue');
-const outputSection = document.getElementById('output');
-const solutionModal = document.getElementById('solutionModal');
-const closeModal = document.getElementById('closeModal');
-const closeButton = document.getElementById('closeButton');
+    <dialog id="solutionModal" class="modal" aria-labelledby="solutionTitle">
+        <h2 id="solutionTitle"></h2>
+        <p id="solutionSummary"></p>
+        <ol id="solutionSteps"></ol>
+        <p id="solutionNote" class="crop-note"></p>
+        <button type="button" id="closeModal" class="btn">Close</button>
+    </dialog>
 
-// State-Crop mappings
-const stateCrops = {
-    "Punjab": ["Wheat", "Rice", "Maize"],
-    "Maharashtra": ["Cotton", "Soybean", "Sorghum"],
-    "West Bengal": ["Tea", "Rice", "Jute"],
-    "Tamil Nadu": ["Groundnut", "Millets", "Cotton"],
-    "Rajasthan": ["Bajra", "Wheat", "Gram"],
-    "Uttar Pradesh": ["Wheat", "Sugarcane", "Rice"],
-    "Gujarat": ["Cotton", "Groundnut", "Bajra"],
-    "Assam": ["Tea", "Rice", "Jute"],
-    "Kerala": ["Rubber", "Coconut", "Tea"],
-    "Karnataka": ["Millets", "Sugarcane", "Rice"],
-    "Haryana": ["Wheat", "Rice", "Mustard"],
-    "Bihar": ["Rice", "Maize", "Wheat"],
-    "Odisha": ["Rice", "Coconut", "Cashew"],
-    "Madhya Pradesh": ["Soybean", "Wheat", "Gram"],
-    "Telangana": ["Cotton", "Chilli", "Tobacco"],
-    "Andhra Pradesh": ["Groundnut", "Sugarcane", "Rice"]
-};
-
-// Handle Submit State Button functionality
-submitStateBtn.addEventListener('click', function () {
-    const state = stateInput.value.trim();
-    if (stateCrops[state]) {
-        // Populate crop options based on state
-        cropSelect.innerHTML = '<option value="" disabled selected>Select a crop</option>';
-        stateCrops[state].forEach(crop => {
-            const option = document.createElement('option');
-            option.value = crop;
-            option.textContent = crop;
-            cropSelect.appendChild(option);
-        });
-
-        // Display crop selection and issue section
-        cropSelection.style.display = 'block';
-        issueSection.style.display = 'none';
-        submitFormBtn.style.display = 'none'; // Hide form submit button until crop is selected
-        resetFormBtn.style.display = 'block'; // Show reset button
-    } else {
-        alert("State not found in our database. Please enter a valid state.");
-    }
-});
-
-// Handle Reset State Button functionality
-resetStateBtn.addEventListener('click', function () {
-    stateInput.value = ''; // Clear state input
-    cropSelect.innerHTML = '<option value="" disabled selected>Select a crop</option>'; // Reset crop options
-    cropSelection.style.display = 'none'; // Hide crop selection section
-    issueSection.style.display = 'none'; // Hide issue section
-    submitFormBtn.style.display = 'none'; // Hide submit button
-    resetFormBtn.style.display = 'none'; // Hide reset form button
-});
-
-// Handle Crop Selection Change
-cropSelect.addEventListener('change', function () {
-    issueSection.style.display = 'block';
-    submitFormBtn.style.display = 'block'; // Show submit button after crop is selected
-});
-
-// Handle Issue Textarea Change
-issueTextarea.addEventListener('input', function () {
-    if (this.value.trim() !== '') {
-        submitFormBtn.style.display = 'block'; // Show submit button if there is input
-    } else {
-        submitFormBtn.style.display = 'none'; // Hide submit button if no issue is entered
-    }
-});
-
-// Handle Form Submission
-submitFormBtn.addEventListener('click', function (event) {
-    event.preventDefault(); // Prevent form from submitting
-    outputSection.style.display = 'block'; // Show output message
-    setTimeout(() => {
-        solutionModal.style.display = 'block'; // Show solution modal after 2 seconds
-    }, 2000);
-    // Reset form state
-    resetFormBtn.style.display = 'none';
-    cropSelection.style.display = 'none';
-    issueSection.style.display = 'none';
-    submitFormBtn.style.display = 'none';
-    stateInput.value = ''; // Clear state input
-    issueTextarea.value = ''; // Clear issue textarea
-});
-
-// Handle Reset Form Button
-resetFormBtn.addEventListener('click', function () {
-    stateInput.value = ''; // Clear state input
-    cropSelect.innerHTML = '<option value="" disabled selected>Select a crop</option>'; // Reset crop options
-    cropSelection.style.display = 'none'; // Hide crop selection section
-    issueSection.style.display = 'none'; // Hide issue section
-    submitFormBtn.style.display = 'none'; // Hide submit button
-    resetFormBtn.style.display = 'none'; // Hide reset form button
-    outputSection.style.display = 'none'; // Hide output section
-    solutionModal.style.display = 'none'; // Hide solution modal
-});
-
-// Close Solution Modal
-closeModal.addEventListener('click', () => {
-    solutionModal.style.display = 'none';
-});
-closeButton.addEventListener('click',() => {
-    solutionModal.style.display = 'none';
-});
-window.addEventListener('click', (event) => {
-    if (event.target === solutionModal) {
-        solutionModal.style.display = 'none';
-    }
-});
-
-</script>
-
-
-
+    <noscript><p class="noscript">Prakriti needs JavaScript for crop advice and the farm diary.</p></noscript>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/diary.js" defer></script>
 </body>
 </html>

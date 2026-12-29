@@ -1,0 +1,33 @@
+{
+  "name": "prakriti-farmer-app",
+  "version": "1.0.0",
+  "description": "Crop and soil care companion for Indian farmers: state-wise crop suggestions, soil advice, a disease guide and a private farm diary.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/app.test.js"
+  },
+  "keywords": [
+    "agriculture",
+    "farming",
+    "crops",
+    "soil",
+    "express",
+    "ejs"
+  ],
+  "author": "Mitthilesh",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AspectCR07/Prakriti-Farmer_app.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}
